@@ -1,3 +1,4 @@
+import { StarIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -41,7 +42,12 @@ export function ProjectDetailModal({
                       key={task.id}
                       className="flex items-baseline justify-between gap-2 text-sm"
                     >
-                      <span className="text-foreground">{task.title}</span>
+                      <span className="flex min-w-0 items-center gap-1 text-foreground">
+                        {task.isImportant ? (
+                          <StarIcon className="size-3.5 shrink-0 fill-current text-destructive" />
+                        ) : null}
+                        <span className="truncate">{task.title}</span>
+                      </span>
                       <span className="shrink-0 text-muted-foreground">
                         {formatDeadline(task.deadline)}
                       </span>

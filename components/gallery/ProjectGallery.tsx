@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Separator } from "@/components/ui/separator";
 import { categoryLabel } from "@/lib/gallery/format";
 import type { GalleryProject } from "@/lib/gallery/schema";
+import { AddProjectDialog } from "@/components/gallery/AddProjectDialog";
 import { ProjectCard } from "@/components/gallery/ProjectCard";
 import { ProjectDetailModal } from "@/components/gallery/ProjectDetailModal";
 
@@ -52,6 +53,10 @@ export function ProjectGallery({ projects }: { projects: GalleryProject[] }) {
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex justify-end">
+        <AddProjectDialog projects={projects} />
+      </div>
+
       <ProjectSection
         category="work"
         projects={workProjects}

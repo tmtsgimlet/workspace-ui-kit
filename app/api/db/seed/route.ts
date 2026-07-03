@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSql } from "@/lib/db";
 
-type SeedTask = { title: string; deadline: string };
+type SeedTask = { title: string; deadline: string; isImportant?: boolean };
 type SeedProject = {
   name: string;
   category: "work" | "learning";
@@ -17,7 +17,7 @@ const seedProjects: SeedProject[] = [
     memo: "既存サイトのフルリニューアル。月2回の定例で進捗共有。",
     nextAction: "提案書へのフィードバック待ち",
     tasks: [
-      { title: "提案書提出", deadline: "2026-07-05" },
+      { title: "提案書提出", deadline: "2026-07-05", isImportant: true },
       { title: "定例ミーティング", deadline: "2026-07-10" },
       { title: "請求書送付", deadline: "2026-07-20" },
     ],
@@ -40,7 +40,7 @@ const seedProjects: SeedProject[] = [
     tasks: [
       { title: "月次レポート提出", deadline: "2026-07-06" },
       { title: "見積もり送付", deadline: "2026-07-12" },
-      { title: "契約更新", deadline: "2026-08-01" },
+      { title: "契約更新", deadline: "2026-08-01", isImportant: true },
     ],
   },
   {
@@ -69,7 +69,7 @@ const seedProjects: SeedProject[] = [
     memo: "第9回発表に向けて画面とDB連携を仕上げる。",
     nextAction: "発表資料の下書き作成",
     tasks: [
-      { title: "4ヶ月目発表準備", deadline: "2026-07-10" },
+      { title: "4ヶ月目発表準備", deadline: "2026-07-10", isImportant: true },
       { title: "5ヶ月目テーマ検討", deadline: "2026-08-01" },
     ],
   },
@@ -105,8 +105,8 @@ export async function POST() {
 
     for (const task of project.tasks) {
       await sql`
-        INSERT INTO tasks (project_id, title, deadline)
-        VALUES (${projectId}, ${task.title}, ${task.deadline})
+        INSERT INTO tasks (project_id, title, deadline, is_important)
+        VALUES (${projectId}, ${task.title}, ${task.deadline}, ${task.isImportant ?? false})
       `;
     }
   }

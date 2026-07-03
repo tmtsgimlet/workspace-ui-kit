@@ -9,6 +9,7 @@ export const galleryTaskSchema = z.object({
   projectId: z.number(),
   title: z.string(),
   deadline: z.string().nullable(),
+  isImportant: z.boolean(),
   createdAt: z.string(),
 });
 

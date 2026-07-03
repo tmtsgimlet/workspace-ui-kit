@@ -15,7 +15,7 @@ export async function getProjectsWithTasks(): Promise<GalleryProject[]> {
       ORDER BY created_at ASC
     `,
     sql`
-      SELECT id, project_id, title, deadline, created_at
+      SELECT id, project_id, title, deadline, is_important, created_at
       FROM tasks
       ORDER BY deadline ASC NULLS LAST
     `,
@@ -42,6 +42,7 @@ export async function getProjectsWithTasks(): Promise<GalleryProject[]> {
         projectId: task.project_id,
         title: task.title,
         deadline: toIso(task.deadline as string | Date | null),
+        isImportant: task.is_important as boolean,
         createdAt: toIso(task.created_at as string | Date),
       })),
     })
