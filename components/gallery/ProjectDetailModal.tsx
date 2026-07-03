@@ -1,5 +1,10 @@
-import { StarIcon } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { StarIcon, Trash2Icon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -17,6 +22,22 @@ export function ProjectDetailModal({
   project: GalleryProject | null;
   onOpenChange: (open: boolean) => void;
 }) {
+  const router = useRouter();
+  const [deletingTaskId, setDeletingTaskId] = useState<number | null>(null);
+
+  async function handleDeleteTask(taskId: number) {
+    if (!confirm("このタスクを削除しますか？")) return;
+
+    setDeletingTaskId(taskId);
+    try {
+      const res = await fetch(`/api/tasks/${taskId}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("削除に失敗しました");
+      router.refresh();
+    } finally {
+      setDeletingTaskId(null);
+    }
+  }
+
   return (
     <Dialog open={project !== null} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
@@ -40,7 +61,7 @@ export function ProjectDetailModal({
                   {project.tasks.map((task) => (
                     <li
                       key={task.id}
-                      className="flex items-baseline justify-between gap-2 text-sm"
+                      className="flex items-center justify-between gap-2 text-sm"
                     >
                       <span className="flex min-w-0 items-center gap-1 text-foreground">
                         {task.isImportant ? (
@@ -48,8 +69,20 @@ export function ProjectDetailModal({
                         ) : null}
                         <span className="truncate">{task.title}</span>
                       </span>
-                      <span className="shrink-0 text-muted-foreground">
-                        {formatDeadline(task.deadline)}
+                      <span className="flex shrink-0 items-center gap-1">
+                        <span className="text-muted-foreground">
+                          {formatDeadline(task.deadline)}
+                        </span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          disabled={deletingTaskId === task.id}
+                          onClick={() => handleDeleteTask(task.id)}
+                          aria-label="このタスクを削除"
+                        >
+                          <Trash2Icon />
+                        </Button>
                       </span>
                     </li>
                   ))}

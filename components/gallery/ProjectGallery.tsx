@@ -15,7 +15,7 @@ function ProjectSection({
 }: {
   category: "work" | "learning";
   projects: GalleryProject[];
-  onSelect: (project: GalleryProject) => void;
+  onSelect: (projectId: number) => void;
 }) {
   return (
     <section className="flex flex-col gap-4">
@@ -32,7 +32,7 @@ function ProjectSection({
             <ProjectCard
               key={project.id}
               project={project}
-              onSelect={() => onSelect(project)}
+              onSelect={() => onSelect(project.id)}
             />
           ))}
         </div>
@@ -42,9 +42,15 @@ function ProjectSection({
 }
 
 export function ProjectGallery({ projects }: { projects: GalleryProject[] }) {
-  const [selectedProject, setSelectedProject] = useState<GalleryProject | null>(
+  const [selectedProjectId, setSelectedProjectId] = useState<number | null>(
     null
   );
+
+  // projects は router.refresh() のたびに親(サーバーコンポーネント)から
+  // 最新化されて渡される。id だけを状態に持ち、都度ここから探すことで
+  // モーダル表示中でも常に最新のタスク一覧を反映できる。
+  const selectedProject =
+    projects.find((project) => project.id === selectedProjectId) ?? null;
 
   const workProjects = projects.filter((project) => project.category === "work");
   const learningProjects = projects.filter(
@@ -60,7 +66,7 @@ export function ProjectGallery({ projects }: { projects: GalleryProject[] }) {
       <ProjectSection
         category="work"
         projects={workProjects}
-        onSelect={setSelectedProject}
+        onSelect={setSelectedProjectId}
       />
 
       <Separator />
@@ -68,13 +74,13 @@ export function ProjectGallery({ projects }: { projects: GalleryProject[] }) {
       <ProjectSection
         category="learning"
         projects={learningProjects}
-        onSelect={setSelectedProject}
+        onSelect={setSelectedProjectId}
       />
 
       <ProjectDetailModal
         project={selectedProject}
         onOpenChange={(open) => {
-          if (!open) setSelectedProject(null);
+          if (!open) setSelectedProjectId(null);
         }}
       />
     </div>
