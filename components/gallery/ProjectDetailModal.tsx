@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -24,6 +25,7 @@ export function ProjectDetailModal({
 }) {
   const router = useRouter();
   const [deletingTaskId, setDeletingTaskId] = useState<number | null>(null);
+  const [deletingProject, setDeletingProject] = useState(false);
 
   async function handleDeleteTask(taskId: number) {
     if (!confirm("このタスクを削除しますか？")) return;
@@ -35,6 +37,23 @@ export function ProjectDetailModal({
       router.refresh();
     } finally {
       setDeletingTaskId(null);
+    }
+  }
+
+  async function handleDeleteProject(projectId: number) {
+    if (!confirm("この案件を削除しますか？中のタスクもすべて削除されます。"))
+      return;
+
+    setDeletingProject(true);
+    try {
+      const res = await fetch(`/api/projects/${projectId}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("削除に失敗しました");
+      onOpenChange(false);
+      router.refresh();
+    } finally {
+      setDeletingProject(false);
     }
   }
 
@@ -107,6 +126,19 @@ export function ProjectDetailModal({
                 {project.nextAction || "未設定"}
               </p>
             </div>
+
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                disabled={deletingProject}
+                onClick={() => handleDeleteProject(project.id)}
+              >
+                <Trash2Icon />
+                この案件を削除
+              </Button>
+            </DialogFooter>
           </>
         ) : null}
       </DialogContent>
