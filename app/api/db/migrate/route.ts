@@ -1,16 +1,27 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
-import { sql } from "@/lib/db";
+import { getSql } from "@/lib/db";
+
+const statements = [
+  `CREATE TABLE IF NOT EXISTS projects (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL CHECK (category IN ('work', 'learning')),
+    memo TEXT,
+    next_action TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS tasks (
+    id SERIAL PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    deadline DATE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
+];
 
 export async function POST() {
-  const schemaPath = path.join(process.cwd(), "scripts/db/schema.sql");
-  const schema = await readFile(schemaPath, "utf-8");
-
-  const statements = schema
-    .split(";")
-    .map((statement) => statement.trim())
-    .filter(Boolean);
+  const sql = getSql();
 
   for (const statement of statements) {
     await sql.query(statement);

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sql } from "@/lib/db";
+import { getSql } from "@/lib/db";
 
 type SeedTask = { title: string; deadline: string };
 type SeedProject = {
@@ -93,6 +93,7 @@ const seedProjects: SeedProject[] = [
 ];
 
 export async function POST() {
+  const sql = getSql();
   await sql`TRUNCATE TABLE tasks, projects RESTART IDENTITY CASCADE`;
 
   for (const project of seedProjects) {

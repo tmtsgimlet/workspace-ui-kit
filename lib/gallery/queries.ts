@@ -1,4 +1,4 @@
-import { sql } from "@/lib/db";
+import { getSql } from "@/lib/db";
 import { galleryProjectSchema, type GalleryProject } from "@/lib/gallery/schema";
 
 function toIso(value: string | Date | null): string | null {
@@ -7,6 +7,7 @@ function toIso(value: string | Date | null): string | null {
 }
 
 export async function getProjectsWithTasks(): Promise<GalleryProject[]> {
+  const sql = getSql();
   const [projectRows, taskRows] = await Promise.all([
     sql`
       SELECT id, name, category, memo, next_action, created_at, updated_at
