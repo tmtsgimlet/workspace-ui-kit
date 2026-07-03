@@ -1,0 +1,179 @@
+{
+  "companies": [
+    {
+      "id": "co-1",
+      "name": "株式会社ネクストライン",
+      "contactName": "田中 美咲",
+      "email": "tanaka@nextrine.example.jp",
+      "phone": "03-1234-5678",
+      "contractStartDate": "2024-04-01",
+      "billingCloseDay": 25,
+      "paymentDueDays": 30,
+      "memo": "毎月25日締め、翌月末入金。請求書はメール送付。",
+      "active": true
+    },
+    {
+      "id": "co-2",
+      "name": "合同会社デザイン工房",
+      "contactName": "佐藤 健太",
+      "email": "sato@design-kobo.example.jp",
+      "contractStartDate": "2025-01-15",
+      "billingCloseDay": 20,
+      "paymentDueDays": 45,
+      "memo": "デザイン修正は2回まで込み。追加は別見積。",
+      "active": true
+    },
+    {
+      "id": "co-3",
+      "name": "一般社団法人ローカルイノベーション",
+      "contactName": "鈴木 裕子",
+      "email": "suzuki@local-inno.example.jp",
+      "phone": "06-9876-5432",
+      "contractStartDate": "2023-11-01",
+      "billingCloseDay": 31,
+      "paymentDueDays": 60,
+      "active": false
+    }
+  ],
+  "projects": [
+    {
+      "id": "pj-1",
+      "companyId": "co-1",
+      "name": "コーポレートサイト改修",
+      "description": "トップページと採用ページのリニューアル。WF確認済み。",
+      "startDate": "2026-04-01",
+      "dueDate": "2026-06-10",
+      "status": "進行中",
+      "priority": "高",
+      "memo": "6/8 に中間確認の予定あり。"
+    },
+    {
+      "id": "pj-2",
+      "companyId": "co-1",
+      "name": "採用LP制作",
+      "description": "エンジニア向け採用LP。コピーはクライアント確認待ち。",
+      "startDate": "2026-05-01",
+      "dueDate": "2026-06-20",
+      "status": "確認待ち",
+      "priority": "中"
+    },
+    {
+      "id": "pj-3",
+      "companyId": "co-1",
+      "name": "月次レポート作成（5月分）",
+      "description": "アクセス解析レポートと改善提案。",
+      "startDate": "2026-05-20",
+      "dueDate": "2026-06-05",
+      "status": "納品済み",
+      "priority": "中",
+      "memo": "納品済み。請求書未作成。"
+    },
+    {
+      "id": "pj-4",
+      "companyId": "co-2",
+      "name": "ブランドガイドライン整備",
+      "description": "ロゴ使用ルールとカラーパレット定義。",
+      "startDate": "2026-03-10",
+      "dueDate": "2026-05-31",
+      "status": "請求待ち",
+      "priority": "高"
+    },
+    {
+      "id": "pj-5",
+      "companyId": "co-2",
+      "name": "名刺デザイン",
+      "description": "代表・スタッフ分。印刷データ納品済み。",
+      "startDate": "2026-04-15",
+      "dueDate": "2026-05-15",
+      "status": "入金待ち",
+      "priority": "低"
+    },
+    {
+      "id": "pj-6",
+      "companyId": "co-3",
+      "name": "イベント告知バナー",
+      "startDate": "2026-02-01",
+      "dueDate": "2026-03-01",
+      "status": "完了",
+      "priority": "低"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tk-1",
+      "title": "ネクストラインに中間確認の日程調整メール",
+      "dueDate": "2026-06-05",
+      "type": "連絡予定",
+      "companyId": "co-1",
+      "projectId": "pj-1",
+      "completed": false
+    },
+    {
+      "id": "tk-2",
+      "title": "5月分レポートの請求書を作成",
+      "dueDate": "2026-06-05",
+      "type": "請求書作成",
+      "companyId": "co-1",
+      "projectId": "pj-3",
+      "completed": false
+    },
+    {
+      "id": "tk-3",
+      "title": "デザイン工房の修正フィードバックを確認",
+      "dueDate": "2026-06-03",
+      "type": "返信待ち",
+      "companyId": "co-2",
+      "projectId": "pj-4",
+      "completed": false
+    },
+    {
+      "id": "tk-4",
+      "title": "採用LPのコピー確認をフォロー",
+      "dueDate": "2026-06-02",
+      "type": "進捗確認予定",
+      "companyId": "co-1",
+      "projectId": "pj-2",
+      "completed": false
+    },
+    {
+      "id": "tk-5",
+      "title": "名刺案件の入金確認",
+      "dueDate": "2026-06-07",
+      "type": "入金確認",
+      "companyId": "co-2",
+      "projectId": "pj-5",
+      "completed": false
+    },
+    {
+      "id": "tk-6",
+      "title": "ブランドガイドラインの請求書を送付",
+      "dueDate": "2026-06-06",
+      "type": "請求書送付",
+      "companyId": "co-2",
+      "projectId": "pj-4",
+      "completed": false
+    }
+  ],
+  "invoices": [
+    {
+      "id": "iv-1",
+      "companyId": "co-2",
+      "projectId": "pj-5",
+      "amount": 88000,
+      "invoiceDate": "2026-05-20",
+      "paymentDueDate": "2026-06-10",
+      "paymentStatus": "未入金",
+      "invoiceNumber": "2026-005"
+    },
+    {
+      "id": "iv-2",
+      "companyId": "co-1",
+      "projectId": "pj-1",
+      "amount": 220000,
+      "invoiceDate": "2026-05-25",
+      "paymentDueDate": "2026-05-01",
+      "paymentStatus": "未入金",
+      "invoiceNumber": "2026-004"
+    }
+  ]
+}

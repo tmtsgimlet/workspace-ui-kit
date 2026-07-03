@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "採用管理ワークスペース",
-  description: "tweakcn テーマ + 日本語タイポ検証用プロトタイプ",
+  title: "業務管理ツール（プレビュー）",
+  description: "会社・案件・タスク・請求を一元管理する業務管理ツールの画面プレビュー",
 };
 
 export const viewport: Viewport = {
