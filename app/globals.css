@@ -77,6 +77,10 @@
   --shadow-opacity: var(--shadow-opacity);
   --color-shadow-color: var(--shadow-color);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-category-work: var(--category-work);
+  --color-category-work-foreground: var(--category-work-foreground);
+  --color-category-learning: var(--category-learning);
+  --color-category-learning-foreground: var(--category-learning-foreground);
 }
 
 :root {
@@ -114,6 +118,10 @@
   --sidebar-border: oklch(0.9039 0.0029 84.5597);
   --sidebar-ring: oklch(0.3732 0.0635 258.276);
   --destructive-foreground: oklch(1 0 0);
+  --category-work: oklch(0.551 0.1467 254.64);
+  --category-work-foreground: oklch(0.9816 0.0017 247.839);
+  --category-learning: oklch(0.5461 0.1244 149.5142);
+  --category-learning-foreground: oklch(0.9816 0.0017 247.839);
   --font-sans:
     var(--font-inter), "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI",
     system-ui, sans-serif;
@@ -178,6 +186,10 @@
   --sidebar-ring: oklch(0.7441 0.1311 264.2789);
   --destructive-foreground: oklch(1 0 0);
   --radius: 0.625rem;
+  --category-work: oklch(0.7237 0.1327 254.64);
+  --category-work-foreground: oklch(0.2077 0.0398 265.7549);
+  --category-learning: oklch(0.696 0.1244 149.5142);
+  --category-learning-foreground: oklch(0.2077 0.0398 265.7549);
   --font-sans:
     var(--font-inter), "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI",
     system-ui, sans-serif;

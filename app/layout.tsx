@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "業務管理ツール（プレビュー）",
-  description: "会社・案件・タスク・請求を一元管理する業務管理ツールの画面プレビュー",
+  title: "案件・学習 一元管理ギャラリー",
+  description: "仕事の案件と学習・プライベートのテーマを一元管理するギャラリー画面",
 };
 
 export const viewport: Viewport = {

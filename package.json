@@ -11,6 +11,8 @@
     "format:check": "prettier --check .",
     "check:radius": "node scripts/check-radius-drift.mjs",
     "sheets:seed": "curl -s -X POST http://localhost:3000/api/sheets/seed",
+    "db:migrate": "curl -s -X POST http://localhost:3000/api/db/migrate",
+    "db:seed": "curl -s -X POST http://localhost:3000/api/db/seed",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -19,6 +21,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@neondatabase/serverless": "^1.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

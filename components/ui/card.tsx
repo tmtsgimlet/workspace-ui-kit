@@ -41,6 +41,7 @@ const cardTitleVariants = cva(
       emphasis: {
         default: "text-base font-medium",
         prominent: "text-sm font-semibold text-foreground",
+        hero: "text-lg font-semibold text-foreground",
       },
     },
     defaultVariants: {
