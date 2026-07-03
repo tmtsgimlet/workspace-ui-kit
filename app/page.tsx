@@ -1,4 +1,4 @@
-import { ProjectGallery } from "@/components/gallery/ProjectGallery";
+import { GalleryTabs } from "@/components/gallery/GalleryTabs";
 import { getProjectsWithTasks } from "@/lib/gallery/queries";
 
 // DBの最新データを毎回取得したいため、ビルド時の静的プリレンダーを無効化する
@@ -12,7 +12,7 @@ export default async function Page() {
       <h1 className="text-2xl font-bold text-foreground">
         案件・学習 一元管理ギャラリー
       </h1>
-      <ProjectGallery projects={projects} />
+      <GalleryTabs projects={projects} />
     </main>
   );
 }
